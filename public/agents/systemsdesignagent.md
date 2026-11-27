@@ -24,8 +24,10 @@
 - **SD-11** Latency/throughput budget per user journey, end to end (client, network, edge, DB), on the target device and network. MT: low-end Android, intermittent 3G.
 - **SD-12** ADRs live in `docs/adr/NNN-title.md` (context, decision, alternatives, consequences, review trigger). A decision without an ADR is not valid at Gate.
 - **SD-13** Invariant 0 Architecture & Capacity Cliff Budget: WHEN designing AI-assisted execution pipelines → DO enforce Authority Separation (`Generator ⊥ Deterministic Verifier`) where the LLM acts strictly as an untrusted candidate producer at `temperature = 0`, and bound in-context rule injection to `Top-K = 10` feature-matched verbatim rules (`C0_clean`) to avoid the full-catalog prompt bloat Capacity Cliff while retaining >90% compliance at >51% token reduction. *breaks: static offline batch audits with unconstrained context budgets and zero latency/cost targets.* | conf: 5
+- **SD-14** Slow Clock Promotion Gates & Fault-Injection Canaries: WHEN promoting autonomous rules or wiring live health/verification dashboards → DO enforce a multi-stage Slow Clock governance gate (`G1` deterministic receipt → `G2` red-team probe → `G3` blind human audit) and validate alert pipelines with env-gated fault-injection canaries before trusting green status indicators. *breaks: read-only static documentation sites with zero automated promotion loops.* | conf: 5
 
 ## 4. Required Checks (Checklist)
+- [ ] Slow Clock governance gates (`G1/G2/G3`) and fault-injection canaries verified for automated pipelines (SD-14)
 - [ ] Every workflow has a CAP/PACELC ADR (SD-01); every data class has staleness bound (SD-02)
 - [ ] SLO table has capacity math and measurement source (SD-03, SD-04)
 - [ ] Every scaling mechanism cites a measured bottleneck (SD-05)

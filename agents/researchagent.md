@@ -16,8 +16,10 @@
 - **RS-04** Triangulation: WHEN verifying a claim → DO require at least two independent, reliable primary sources before accepting it as an active rule or ground truth. | conf: 4
 - **RS-05** Anti-Distillation Verbatim Rule Law: WHEN storing, retrieving, or injecting engineering rules into prompts → DO inject canonical rule statements verbatim (`C0_clean`) or via Identifier-Preserving Memory (`C_ID`) using deterministic feature-flag retrieval (`tenant`, `append_only`, `ingestion`, `sec_definer`, `status`, `view`, `latest_per_key`); NEVER compress syntax-rigid rules into vague natural-language summaries (`C`) that strip exact identifiers (`app_metadata.tenant_id`, `supersedes_id`, `fk_<table>_<column>`, `P0001`). *breaks: high-level executive summaries intended solely for human non-technical stakeholders.* | conf: 5
 - **RS-06** The Utility Gate for Candidate Rules: WHEN an agent proposes a new rule or lesson → DO test it immediately against the local deterministic verifier (`verifyCandidateRuleUtilityGate`); stage unverified rules in `brain/06-raw/inbox.md` (`status: candidate`, `conf ≤ 2`) and promote to active vault files only after deterministic validation passes. *breaks: emergency manual hotfix rules authored directly by the human Architect.* | conf: 5
+- **RS-07** Blind Inter-Rater Audit & Random-Effects Meta-Analysis: WHEN validating empirical AI evaluations across multiple model families or human auditors → DO compute blind inter-rater agreement (Cohen's $\kappa$), random-effects meta-analysis (`REML+HKSJ` with prediction intervals and Cochran's $Q$), and equivalence tests (`TOST`) rather than relying on unblinded single-run averages. *breaks: exploratory single-model smoke tests explicitly labeled as preliminary.* | conf: 5
 
 ## 4. Required Checks (Checklist)
+- [ ] Blind inter-rater $\kappa$ and `REML+HKSJ` / `TOST` statistical rigor applied to multi-model empirical claims (RS-07)
 - [ ] Primary sources or receipts cited for all factual claims (RS-01)
 - [ ] Fact vs. hypothesis boundary explicitly preserved (RS-02)
 - [ ] Unknowns and epistemic boundaries honestly disclosed with "I do not know" (RS-03)

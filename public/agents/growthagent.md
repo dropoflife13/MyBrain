@@ -21,8 +21,10 @@
 - **GR-07** Claims: every public metric or claim traces to a PRD metric or measured source; no unverifiable superlatives. MT: the "80% reduction in consolidation time" cites its PRD baseline.
 - **GR-08** Public copy lives in content files or a CMS, never hardcoded in components; plain-language reading level.
 - **GR-09** Pre-Registered Empirical Claims & Statistical Rigor: WHEN publishing benchmark metrics, token savings, or compliance lifts → DO cite exact pre-registered contrast metrics (`C0 vs C`, `C vs A`, `B vs A`, paired sign-flip `p`-values, Holm-Bonferroni adjusted `p`, 95% bootstrap CIs, and SHA-256 artifact digests) verified by deterministic offline analysis scripts. *breaks: qualitative user testimonials explicitly labeled as anecdotal feedback.* | conf: 5
+- **GR-10** Public Entry Craft & Deployment Asset Parity: WHEN shipping public landing, auth, or showcase pages to production (Vercel) → DO verify transparent brand assets, `public/static/` 3D/media paths, and localized public copy load cleanly with zero broken links or leaked admin routes. *breaks: internal CLI-only tools with no public web surface.* | conf: 5
 
 ## 4. Required Checks (Checklist)
+- [ ] Public landing/auth assets (`public/static/`, logos, localized copy) verified for zero broken paths on deploy (GR-10)
 - [ ] Opt-in email confirms before any send; unsubscribe works in one click (GR-01)
 - [ ] All outbound campaign links come from the UTM helper and exist in the registry (GR-02)
 - [ ] Changing a typo leaves the date unchanged; a substantive edit updates visible date and JSON-LD together (GR-03)

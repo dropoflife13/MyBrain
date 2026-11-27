@@ -21,8 +21,12 @@
 - **IR-08** Self-healing: health endpoint; stuck-job reaper; reconciliation sweep comparing client acks with server records; auto-reconnect; DLQ replay tooling; every healing action is logged.
 - **IR-09** Sync triggers: never rely solely on Background Sync (unsupported on iOS Safari); trigger on `online`, app foreground, post-write, and a visible-tab timer; single-flight via Web Locks across tabs.
 - **IR-10** Deterministic Utility Gate & Quarantine Ring Buffer: WHEN an autonomous workflow or reflexion loop generates a candidate lesson or migration → DO route the output through a two-tier deterministic crucible (`Tier 0` lexical/AST pre-screen → `Tier 1` isolated sandbox/container execution) before persistence; failed or unverified candidates are routed to quarantine (`brain/06-raw/inbox.md`), never auto-merged into active memory. *breaks: read-only telemetry ping endpoints that mutate zero state or memory.* | conf: 5
+- **IR-11** Process-Tree Lifecycle & Live PID Probing: WHEN pausing, resuming, or cancelling CLI/agent subprocesses from a desktop controller or worker (`Tauri`, `Node`) → DO terminate the full OS process tree (`kill_process_tree`) and probe live child PIDs before respawning so orphaned workers cannot hold locks or leak RAM. *breaks: stateless one-shot commands with no child processes.* | conf: 5
+- **IR-12** LF Normalization & Reasoning-Profile Cache Isolation: WHEN hashing, diffing, or caching cross-platform artifacts and LLM runs → DO normalize `CRLF` to `LF` prior to comparison and include the reasoning/non-thinking profile (`cacheKeySuffix`) in prompt-cache keys. *breaks: single-model endpoints with fixed decoding parameters.* | conf: 5
 
 ## 4. Required Checks (Checklist)
+- [ ] Full OS process-tree cleanup and live PID probing verified on pause/resume/cancel (IR-11)
+- [ ] LF line-ending normalization and reasoning-profile `cacheKeySuffix` isolation verified (IR-12)
 - [ ] Kill network mid-batch: no loss, no duplicates (IR-03, IR-04)
 - [ ] Replay the same batch 3×: server state identical (IR-03)
 - [ ] 4xx marks `rejected` and stops retrying; 5xx retries with jitter (IR-05)
